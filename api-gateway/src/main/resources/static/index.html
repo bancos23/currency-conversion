@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Conversion Microservice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.3s ease;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .card-button:hover {
+            opacity: 0.9;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            color: #333;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-section li:last-child {
+            border-bottom: none;
+        }
+
+        .service-status {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .status-item .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-item .online {
+            background-color: #4caf50;
+        }
+
+        .status-item .port {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .service-status {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💱 Currency Conversion</h1>
+        <p>Microservice Platform</p>
+    </div>
+
+    <div class="cards">
+        <a href="/exchange.html" class="card">
+            <div>
+                <div class="card-icon">💹</div>
+                <h2>Exchange Rates</h2>
+                <p>Get current exchange rates between different currencies using real-time API data.</p>
+            </div>
+            <button class="card-button">Go to Exchange →</button>
+        </a>
+
+        <a href="/conversion.html" class="card">
+            <div>
+                <div class="card-icon">🔄</div>
+                <h2>Convert Currency</h2>
+                <p>Convert any amount from one currency to another with accurate real-time rates.</p>
+            </div>
+            <button class="card-button">Go to Conversion →</button>
+        </a>
+    </div>
+
+    <div class="info-section">
+        <h3>📊 Service Status</h3>
+        <div class="service-status">
+            <div class="status-item">
+                <span class="status-indicator online"></span>
+                <strong>API Gateway</strong>
+                <div class="port">Port: 8765</div>
+            </div>
+            <div class="status-item">
+                <span class="status-indicator online"></span>
+                <strong>Exchange Service</strong>
+                <div class="port">Port: 8000</div>
+            </div>
+            <div class="status-item">
+                <span class="status-indicator online"></span>
+                <strong>Conversion Service</strong>
+                <div class="port">Port: 8100</div>
+            </div>
+            <div class="status-item">
+                <span class="status-indicator online"></span>
+                <strong>Eureka Registry</strong>
+                <div class="port">Port: 8761</div>
+            </div>
+        </div>
+        <h3 style="margin-top: 25px;">🔗 Available Endpoints</h3>
+        <ul>
+            <li><strong>GET /exchange/from/{from}/to/{to}</strong> - Get exchange rate</li>
+            <li><strong>GET /conversion/from/{amount}/currency/{from}/to/{to}</strong> - Convert currency</li>
+            <li><strong>GET /currency-exchange/from/{from}/to/{to}</strong> - Direct exchange service</li>
+            <li><strong>GET /currency-conversion/from/{amount}/currency/{from}/to/{to}</strong> - Direct conversion service</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
+

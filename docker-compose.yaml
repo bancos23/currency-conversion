@@ -1,0 +1,54 @@
+services:
+  currency-exchange:
+    build:
+      context: ./currency-exchange-service
+      dockerfile: Dockerfile
+    image: example/currency-exchange-service:0.0.1-SNAPSHOT
+    networks:
+      - currency-network
+    depends_on:
+      - naming-server
+    environment:
+      EUREKA.CLIENT.SERVICEURL.DEFAULTZONE: http://naming-server:8761/eureka
+
+  currency-conversion:
+    build:
+      context: ./currency-conversion-service
+      dockerfile: Dockerfile
+    image: example/currency-conversion-service:0.0.1-SNAPSHOT
+    networks:
+      - currency-network
+    depends_on:
+      - naming-server
+    environment:
+      EUREKA.CLIENT.SERVICEURL.DEFAULTZONE: http://naming-server:8761/eureka
+
+  naming-server:
+    build:
+      context: ./naming-server
+      dockerfile: Dockerfile
+    image: example/naming-server:0.0.1-SNAPSHOT
+    container_name: naming-server
+    ports:
+      - "8761:8761"
+    networks:
+      - currency-network
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    image: example/api-gateway:0.0.1-SNAPSHOT
+    container_name: api-gateway
+    ports:
+      - "8765:8765"
+    networks:
+      - currency-network
+    depends_on:
+      - naming-server
+    environment:
+      EUREKA.CLIENT.SERVICEURL.DEFAULTZONE: http://naming-server:8761/eureka
+
+networks:
+  currency-network:
+    driver: bridge
